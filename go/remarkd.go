@@ -780,7 +780,7 @@ func (p *parser) inline(input string) string {
 		passes = append(passes, raw)
 		return token
 	}
-	text := regexp.MustCompile(`\bpass:\[([^\]]*)]`).ReplaceAllStringFunc(input, func(m string) string {
+	text := regexp.MustCompile(`\bpass:\[([^\]]*)]`).ReplaceAllStringFunc(p.replaceAttrs(input), func(m string) string {
 		return protect(regexp.MustCompile(`\bpass:\[([^\]]*)]`).FindStringSubmatch(m)[1])
 	})
 	text = regexp.MustCompile(`\+\+\+(.+?)\+\+\+`).ReplaceAllStringFunc(text, func(m string) string {

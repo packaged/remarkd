@@ -50,6 +50,10 @@ func TestOptionAttributes(t *testing.T) {
 			`<div class="remarkd-section section--level0 section--with-content"><p>This is Remarkd.</p></div>`},
 		"overridden by the document": {":product: Overridden\n\nThis is {product}.",
 			`<div class="remarkd-section section--level0 section--with-content"><p>This is Overridden.</p></div>`},
+		"substituted in tables": {"|===\n|Name\n\n|{product}\n|===",
+			`<div class="remarkd-section section--level0 section--with-content"><table class="remarkd-table"><thead><tr><th>Name</th></tr></thead><tbody><tr><td>Remarkd</td></tr></tbody></table></div>`},
+		"substituted in lists": {"* {product}",
+			`<div class="remarkd-section section--level0 section--with-content"><ul><li><p>Remarkd</p></li></ul></div>`},
 	}
 
 	for name, test := range tests {
